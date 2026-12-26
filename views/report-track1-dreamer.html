@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo &amp; Chiến thuật Vòng 1 — Track 1: The Dreamer</title>
+  <style>
+    /* Theme tokens: warm calm light default + muted dark mode */
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F4F0;
+      --text: #1F2937;
+      --text-muted: #4B5563;
+      --border: #E5E7EB;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      /* Muted semantic accents (max 4 roles) */
+      --ok: #0F766E;
+      --ok-soft: #E6F4F1;
+      --info: #2563EB;
+      --info-soft: #EFF6FF;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14171C;
+      --surface: #1E242D;
+      --surface-soft: #252C37;
+      --text: #E5E7EB;
+      --text-muted: #9CA3AF;
+      --border: #323B49;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+      --ok: #2DD4BF;
+      --ok-soft: rgba(45, 212, 191, 0.14);
+      --info: #60A5FA;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 64px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .theme-toggle {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ok);
+    }
+
+    /* Sticky Quick Jump Nav */
+    .quick-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-nav a {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      background: var(--surface-soft);
+    }
+
+    .quick-nav a:hover {
+      color: var(--text);
+      background: var(--info-soft);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.5;
+      background: var(--info-soft);
+      color: var(--info);
+      vertical-align: middle;
+    }
+
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+
+    .tldr-card {
+      border-left: 5px solid var(--ok);
+    }
+
+    .action-box {
+      border-left: 5px solid var(--info);
+      background: var(--surface);
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--info);
+      word-break: break-word;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .kpi-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist li.is-done label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Severity Finding Cards (Reports) */
+    .finding-group-label {
+      display: inline-block;
+      margin-top: 14px;
+      margin-bottom: 2px;
+    }
+
+    .finding {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--info);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      margin-top: 10px;
+    }
+
+    .finding-danger { border-left-color: var(--danger); }
+    .finding-warn { border-left-color: var(--warn); }
+    .finding-ok { border-left-color: var(--ok); }
+
+    .finding-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .finding ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .finding li {
+      margin-bottom: 4px;
+    }
+
+    /* Comparison Bars (pure CSS) */
+    .bar-row {
+      margin-top: 12px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ok);
+    }
+
+    .bar-fill-top {
+      background: var(--danger);
+    }
+
+    .bar-fill-mid {
+      background: var(--info);
+    }
+
+    .bar-fill-low {
+      background: var(--warn);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row td {
+      background: var(--ok-soft);
+    }
+
+    /* Collapsible Technical Details */
+    details {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+
+    details:first-of-type {
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "▸ ";
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    details[open] summary::before {
+      content: "▾ ";
+    }
+
+    details .details-body {
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* Decision Options */
+    .option-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    .option-list li {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .option-key {
+      display: inline-block;
+      min-width: 24px;
+      font-weight: 700;
+      color: var(--info);
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-word;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #111827;
+        padding: 0;
+      }
+      .quick-nav,
+      .theme-toggle {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      details {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body data-doc-id="vnptai-track1-dreamer-report-2026-12-26">
+  <main class="container">
+    <header class="header">
+      <div>
+        <div class="header-meta">
+          <span class="badge badge-danger">🔴 HẠN CHÓT 23:59 HÔM NAY · 26/12/2026</span>
+          <span class="muted">2026-12-26 · Còn ~7 giờ</span>
+        </div>
+        <h1>Báo cáo &amp; Chiến thuật Vòng 1 — Track 1: The Dreamer</h1>
+        <p class="subtitle">VNPT AI Hackathon 2026 · Việc CẦN làm bắt buộc &amp; NÊN làm để vào Top 20 (≥ 70/100đ)</p>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng tối">
+        🌙 Giao diện tối
+      </button>
+    </header>
+
+    <nav class="quick-nav" aria-label="Điều hướng nhanh">
+      <a href="#tldr">Kết luận</a>
+      <a href="#metrics">Chỉ số</a>
+      <a href="#findings">Phát hiện</a>
+      <a href="#data">Trọng số &amp; Đề</a>
+      <a href="#actions">Cần &amp; Nên làm</a>
+      <a href="#details">Chi tiết</a>
+      <a href="#decision">Cần chốt</a>
+    </nav>
+
+    <!-- Zone 1: Executive TL;DR / Verdict Card -->
+    <section id="tldr" class="card tldr-card">
+      <span class="badge badge-ok">TL;DR · ĐỌC 3 GIÂY</span>
+      <h2>Kết luận nhanh</h2>
+      <p><strong>Tập trung toàn lực vào 1 bản Proposal song ngữ Việt–Anh bám sát 6 tiêu chí 100 điểm (ưu tiên Phương pháp AI 25đ + Xác thực vấn đề 20đ), nộp nháp trước 21:30 và chốt bản cuối trước 23:30 tối nay.</strong></p>
+      <ul>
+        <li><strong>Điểm sáng:</strong> Tài khoản Portal (<code>[email đã ẩn]</code>) đã vào được Form Track 1, không dính lỗi email 2025; được nộp lại nhiều lần trước 23:59 và chưa cần code MVP ở Vòng 1.</li>
+        <li><strong>Vấn đề chính:</strong> Chỉ còn ~7 giờ nhưng bắt buộc có <strong>cả bản Tiếng Việt + Tiếng Anh</strong>, phải vượt ngưỡng <strong>≥ 70/100 điểm</strong>, và không được đề xuất tính năng vượt giới hạn API VNPT AI (không WebSocket STT, không SSE/JSON schema gốc ở LLM).</li>
+        <li><strong>Việc cần làm ngay:</strong> Chốt ngay 1 trong 6 đề bài + 1–2 API VNPT AI cốt lõi trong 30 phút tới, viết khung chuẩn 17 tiểu mục chấm điểm rồi dịch song ngữ.</li>
+      </ul>
+    </section>
+
+    <!-- Zone 2: KPI Strip -->
+    <section id="metrics" class="card">
+      <h2>Chỉ số chính</h2>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-value">~7 giờ</div>
+          <div class="kpi-label">Hạn chót 23:59 (26/12)</div>
+          <span class="badge badge-danger">Khẩn cấp</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">≥ 70 / 100đ</div>
+          <div class="kpi-label">Ngưỡng xét Top 20</div>
+          <span class="badge badge-warn">6 nhóm tiêu chí</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">1–2 API</div>
+          <div class="kpi-label">Nên tập trung làm sâu</div>
+          <span class="badge badge-ok">Trong 10 tài nguyên</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">VI + EN</div>
+          <div class="kpi-label">Song ngữ bắt buộc</div>
+          <span class="badge badge-info">Tổng file ≤ 50MB</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 3: Key Findings by Priority -->
+    <section id="findings" class="card">
+      <h2>Phát hiện chính theo mức ưu tiên</h2>
+
+      <span class="badge badge-danger finding-group-label">🔴 Ưu tiên cao</span>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">1. Bắt buộc song ngữ Việt + Anh trong ~7 giờ còn lại</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> BTC xác nhận Proposal Vòng 1 bắt buộc có đủ 2 bản Tiếng Việt và Tiếng Anh (gộp 1 file hoặc tách 2 file).</li>
+          <li><strong>Ảnh hưởng:</strong> Thiếu 1 trong 2 ngôn ngữ có nguy cơ vi phạm quy định loại hồ sơ dù ý tưởng tốt.</li>
+          <li><strong>Đề xuất:</strong> Chốt xong bản Việt trước 20:00 để dành trọn 20:00–21:15 dịch chuẩn thuật ngữ AI sang Tiếng Anh.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">2. Giới hạn kỹ thuật thực tế của API VNPT AI (tránh "vẽ" sai)</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> BTC xác nhận STT không có WebSocket/diarization/cảm xúc (chỉ file ≤ 250MB); TTS không streaming; không có VAD/barge-in; LLM không có SSE/JSON schema trực tiếp (dùng prompting hoặc custom tool trong template agentic).</li>
+          <li><strong>Ảnh hưởng:</strong> Nếu Proposal thiết kế kiến trúc phụ thuộc tính năng không có sẽ mất điểm nặng ở Tiêu chí 4 (25đ) và Tiêu chí 6 (10đ).</li>
+          <li><strong>Đề xuất:</strong> Thiết kế luồng xử lý khớp đúng năng lực thật (SmartReader OCR PDF tối đa 5.000 trang, SmartBot RAG/Agentic Tool Calling, eKYC, STT batch).</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">3. Lỗi upload file .docx không chuẩn Word trên Portal</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Nhiều đội bị lỗi upload dù file &lt; 50MB do xuất <code>.docx</code> từ Google Docs/WPS/LibreOffice không chuẩn định dạng.</li>
+          <li><strong>Ảnh hưởng:</strong> Nộp sát 23:59 gặp lỗi upload sẽ không kịp xử lý với đội kỹ thuật BTC.</li>
+          <li><strong>Đề xuất:</strong> Lưu chuẩn <code>.docx</code> bằng Microsoft Word (hoặc kèm <code>.pdf</code>/<code>.pptx</code>), nộp bản nháp kiểm tra hệ thống trước <strong>21:30</strong>.</li>
+        </ul>
+      </div>
+
+      <span class="badge badge-warn finding-group-label">🟡 Cần cải thiện &amp; Điểm dễ mất</span>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">4. Không cộng điểm theo số lượng API (Tiêu chí 4 = 25đ)</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Thể lệ chỉ yêu cầu ≥ 1 API VNPT AI và không thưởng điểm khi nhồi nhét nhiều API.</li>
+          <li><strong>Ảnh hưởng:</strong> Ghép quá nhiều API làm kiến trúc loãng, thiếu cơ sở chọn công nghệ và khó hoàn thành MVP trong 4 ngày Vòng 2.</li>
+          <li><strong>Đề xuất:</strong> Tập trung làm thật sâu 1–2 API VNPT AI cốt lõi (giữ vai trò chính), ghi rõ lý do chọn, giới hạn và chỉ số đo hiệu quả AI.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">5. Ba tiểu mục dễ mất điểm oan trong Rubric 100đ</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Tiểu mục 1.3 (10đ) đòi hỏi số liệu/khảo sát xác thực vấn đề; mục 2.2 (5đ) yêu cầu ước tính TAM-SAM-SOM; mục 3.2 (5đ) đòi hỏi chứng minh khác biệt ≥ 30% tính năng cốt lõi.</li>
+          <li><strong>Ảnh hưởng:</strong> Thiếu số liệu và bảng so sánh đối thủ sẽ mất ngay 15–20 điểm, khó vượt ngưỡng 70đ.</li>
+          <li><strong>Đề xuất:</strong> Chèn bảng so sánh đối thủ, công thức ước tính TAM-SAM-SOM cụ thể và trích nguồn thống kê uy tín cho bài toán.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">6. Vòng 2 chỉ kéo dài 4 ngày (30/12 – 02/01)</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Nếu vào Top 20, bạn chỉ có đúng 4 ngày để code MVP chạy được và nộp thuyết minh song ngữ Vòng 2.</li>
+          <li><strong>Ảnh hưởng:</strong> Hứa phạm vi MVP quá lớn ở mục 5.3 (5đ) sẽ bị đánh giá thiếu khả thi ngay từ Vòng 1.</li>
+          <li><strong>Đề xuất:</strong> Chốt phạm vi MVP Vòng 2 gọn, tập trung đúng 1 luồng người dùng cốt lõi (core user journey) chứng minh giá trị AI.</li>
+        </ul>
+      </div>
+
+      <span class="badge badge-ok finding-group-label">🟢 Điểm tích cực &amp; Lợi thế hiện tại</span>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">7. Tài khoản Portal đã sẵn sàng, không dính lỗi email 2025</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Hơn 190 bình luận trên Telegram là đội bị kẹt tài khoản/trùng email 2025, nhưng tài khoản của bạn đã mở sẵn Form Track 1.</li>
+          <li><strong>Ảnh hưởng:</strong> Tiết kiệm toàn bộ thời gian chờ BTC hỗ trợ, vào thẳng giai đoạn làm nội dung.</li>
+          <li><strong>Đề xuất:</strong> Kiểm tra lại tên đội và điểm danh nhanh tại bài #11 trên Telegram để hoàn tất thủ tục kênh liên lạc.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">8. Định dạng tự do, được nộp lại nhiều lần, không ép làm video</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> BTC không ép template cố định, không giới hạn số trang, không bắt buộc video và tính lần nộp cuối cùng trước 23:59.</li>
+          <li><strong>Ảnh hưởng:</strong> Giúp bạn ưu tiên chất lượng nội dung &amp; logic thay vì mất thời gian căn chỉnh mẫu cứng.</li>
+          <li><strong>Đề xuất:</strong> Thiết kế Proposal theo đúng 6 nhóm tiêu chí chấm điểm; chỉ làm video ngắn 2–3 phút nếu còn dư thời gian sau 21:30.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">9. Quyền SHTT thuộc về đội thi &amp; Đề 06 có thêm giải riêng</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Đội giữ toàn quyền SHTT với ý tưởng/mã nguồn; tổng giải thưởng 1,5 tỷ đồng; riêng Đề 06 (Đấu thầu) có giải thưởng riêng từ G-AsiaPacific.</li>
+          <li><strong>Ảnh hưởng:</strong> Bảo đảm an tâm đầu tư ý tưởng thật và mở thêm cơ hội đạt giải nếu chọn đúng thế mạnh.</li>
+          <li><strong>Đề xuất:</strong> Cân nhắc Đề 06 nếu mạnh xử lý hồ sơ PDF/LLM (SmartReader + SmartBot), hoặc chọn đề bạn có dữ liệu &amp; hiểu nghiệp vụ nhất.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Zone 4: Data / Visual Comparison -->
+    <section id="data" class="card">
+      <h2>Trọng số chấm điểm &amp; So sánh 6 Chủ đề</h2>
+      <p class="muted">Độ dài thanh hiển thị tỷ lệ tương đối theo nhóm điểm cao nhất (25đ = 100%). Cần đạt tối thiểu <strong>70/100 điểm</strong> để xét Top 20.</p>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>4. Tính phù hợp của phương pháp AI</strong> (quan trọng nhất)</span>
+          <span><strong>25 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-fill-top" style="width: 100%;"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>1. Tính phù hợp &amp; xác thực vấn đề</strong></span>
+          <span><strong>20 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-fill-mid" style="width: 80%;"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>2. Giá trị đề xuất &amp; tiềm năng ứng dụng</strong></span>
+          <span><strong>15 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>3. Tính đổi mới sáng tạo</strong> (khác biệt ≥ 30%)</span>
+          <span><strong>15 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>5. Thiết kế &amp; kiến trúc giải pháp</strong> (MVP 4 ngày)</span>
+          <span><strong>15 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span><strong>6. Tính khả thi &amp; quản trị rủi ro</strong> (NĐ 13/2023)</span>
+          <span><strong>10 / 100đ</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-fill-low" style="width: 40%;"></div></div>
+      </div>
+
+      <h3>So sánh nhanh 6 chủ đề Track 1</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th>
+              <th>Lĩnh vực trọng tâm</th>
+              <th>API VNPT AI khớp nhất</th>
+              <th>Lưu ý chọn đề</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01</strong></td>
+              <td><strong>BFSI</strong> — Vận hành, quản trị rủi ro, năng suất, trải nghiệm khách hàng</td>
+              <td><code>VNPT eKYC</code>, <code>SmartReader</code>, <code>SmartBot</code></td>
+              <td>Mạnh về xác thực danh tính &amp; đọc hồ sơ; cần chú ý bảo mật PII theo NĐ 13.</td>
+            </tr>
+            <tr>
+              <td><strong>02</strong></td>
+              <td><strong>Y tế</strong> — Khám chữa bệnh, vận hành bệnh viện, trải nghiệm người bệnh</td>
+              <td><code>SmartVoice</code> (STT/tóm tắt), <code>SmartReader</code>, <code>SmartBot</code></td>
+              <td>Phù hợp tóm tắt hội thoại khám bệnh &amp; tra cứu hồ sơ; tránh chẩn đoán y khoa tự động không kiểm duyệt.</td>
+            </tr>
+            <tr>
+              <td><strong>03</strong></td>
+              <td><strong>Giáo dục</strong> — Cá nhân hóa học tập, hỗ trợ giáo viên, quản lý trường học</td>
+              <td><code>SmartBot</code>, <code>vnFace</code>, <code>SmartReader</code>, <code>SmartUX</code></td>
+              <td>Dễ demo MVP trong 4 ngày; cần chứng minh khác biệt rõ so với chatbot học tập phổ thông.</td>
+            </tr>
+            <tr>
+              <td><strong>04</strong></td>
+              <td><strong>Cơ quan nhà nước</strong> — Xử lý hồ sơ, minh bạch, dịch vụ công, điều hành</td>
+              <td><code>SmartReader</code>, <code>SmartBot</code>, <code>VNPT eKYC</code>, <code>vnSocial</code></td>
+              <td>Rất hợp lợi thế AI có chủ quyền của VNPT &amp; OCR PDF nhiều trang (≤ 5.000 trang).</td>
+            </tr>
+            <tr>
+              <td><strong>05</strong></td>
+              <td><strong>Physical AI</strong> — Robot AI &amp; Camera AI tại giao dịch, bán lẻ, dịch vụ</td>
+              <td><code>GenAI ROBOT</code>, <code>Camera AI</code>, <code>SmartVision</code>, <code>vnFace</code></td>
+              <td>Phụ thuộc SDK giả lập Robot &amp; metadata video BTC cấp ở Vòng 2; độ khó MVP cao hơn.</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>06</strong></td>
+              <td><strong>Đấu thầu (AI-Powered Bidding)</strong> — Tăng cơ hội &amp; tỷ lệ thắng thầu mà không tăng nguồn lực</td>
+              <td><code>SmartReader</code>, <code>SmartBot</code> (RAG/Agentic)</td>
+              <td><span class="badge badge-ok">Giải riêng G-AsiaPacific</span> Rất khớp bài toán bóc tách HSMT/HSDT PDF dài.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Zone 5: Action Plan (Interactive Checklists) -->
+    <section id="actions" class="card">
+      <h2>Đề xuất hành động: CẦN làm vs NÊN làm</h2>
+      <p class="muted">Tick trực tiếp từng mục khi hoàn thành — trạng thái tự lưu trên trình duyệt của bạn.</p>
+
+      <h3>🔴 BẮT BUỘC PHẢI LÀM NGAY (Cần làm — để hợp lệ &amp; vượt 70đ)</h3>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="must-1" data-task-id="must-1">
+          <label for="must-1"><strong>Chốt đề bài &amp; 1–2 API cốt lõi (16:40–17:15):</strong> Chọn 1 mã đề (<code>01</code>–<code>06</code>), xác định 1 nhóm người dùng cụ thể và 1–2 API VNPT AI giữ vai trò chính.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="must-2" data-task-id="must-2">
+          <label for="must-2"><strong>Viết Proposal bản Tiếng Việt bám đủ 17 tiểu mục (17:15–20:00):</strong> Phủ đủ 6 nhóm tiêu chí 100đ (có số liệu xác thực, TAM-SAM-SOM, khác biệt ≥ 30%, kiến trúc, MVP 4 ngày, NĐ 13/2023).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="must-3" data-task-id="must-3">
+          <label for="must-3"><strong>Hoàn thiện bản Tiếng Anh song ngữ (20:00–21:15):</strong> Dịch đầy đủ nội dung (gộp chung 1 file hoặc tách 2 file VI/EN) để đáp ứng điều kiện bắt buộc.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="must-4" data-task-id="must-4">
+          <label for="must-4"><strong>Nộp thử bản nháp lên Portal (trước 21:30):</strong> Lưu <code>.docx</code> chuẩn bằng Microsoft Word (hoặc <code>.pdf</code>/<code>.pptx</code>, tổng ≤ 50MB), điền số chủ đề (1–6), tick 2 cam kết và kiểm tra nộp thành công.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="must-5" data-task-id="must-5">
+          <label for="must-5"><strong>Điểm danh Telegram &amp; nộp bản chốt cuối (21:30–23:30):</strong> Bình luận điểm danh tại bài #11 trên kênh Telegram, rà lỗi chính tả/số liệu và cập nhật bản cuối trước 23:30 (tránh nghẽn sát 23:59).</label>
+        </li>
+      </ul>
+
+      <h3>🟡 NÊN LÀM ĐỂ BỨT TOP 20 (Impact cao — làm khi đã chắc bản lõi)</h3>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="should-1" data-task-id="should-1">
+          <label for="should-1"><strong>Chèn 2 hình trực quan (Kiến trúc + Luồng nghiệp vụ):</strong> Sơ đồ khối rõ đầu vào → API VNPT AI → đầu ra → người dùng, giúp BGK chấm nhanh mục 5.1 &amp; 5.2 (10đ).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="should-2" data-task-id="should-2">
+          <label for="should-2"><strong>Định lượng KPI &amp; phương pháp test AI (mục 4.3 – 5đ):</strong> Đặt ngưỡng cụ thể (VD: Precision/Recall, độ chính xác bóc tách, latency, tỷ lệ giảm thời gian xử lý) và cách đánh giá trên bộ test.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="should-3" data-task-id="should-3">
+          <label for="should-3"><strong>Ghi rõ tuân thủ Nghị định 13/2023/NĐ-CP &amp; License OSS (mục 6.2 – 5đ):</strong> Nêu cơ chế ẩn danh PII, phân quyền dữ liệu, giảm ảo giác AI (human-in-the-loop) và liệt kê license mã nguồn mở.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="should-4" data-task-id="should-4">
+          <label for="should-4"><strong>Quay video thuyết minh ngắn 2–3 phút (không bắt buộc):</strong> Nếu làm, tóm tắt bài toán + mockup giao diện + demo luồng AI, up Google Drive và <strong>mở quyền xem công khai cho BGK</strong>.</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Zone 6: Deep Technical Details & References (Collapsed) -->
+    <section id="details" class="card">
+      <h2>Chi tiết kỹ thuật &amp; Tài liệu tham khảo</h2>
+
+      <details>
+        <summary>1. Bảng đầy đủ 17 tiểu mục chấm điểm Vòng 1 (100đ) + Thể lệ Vòng 2 &amp; Chung kết</summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tiểu mục</th>
+                  <th>Điểm</th>
+                  <th>Yêu cầu cốt lõi để ăn điểm tối đa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1.1</strong> Mức độ phù hợp với đề bài</td><td>5đ</td><td>Bám sát phạm vi, mục tiêu và yêu cầu đề bài; nêu rõ vấn đề cần giải quyết.</td></tr>
+                <tr><td><strong>1.2</strong> Xác định đối tượng mục tiêu</td><td>5đ</td><td>Xác định rõ khách hàng/người dùng cuối, đặc điểm, nhu cầu và bối cảnh có căn cứ.</td></tr>
+                <tr><td><strong>1.3</strong> Phân tích &amp; xác thực vấn đề</td><td><strong>10đ</strong></td><td>Phân tích nguyên nhân, mức độ ảnh hưởng; <strong>có khảo sát, phỏng vấn, số liệu hoặc nguồn uy tín</strong>.</td></tr>
+                <tr><td><strong>2.1</strong> Giá trị đề xuất</td><td>5đ</td><td>Liên hệ trực tiếp giữa lợi ích cốt lõi và nhu cầu đối tượng mục tiêu.</td></tr>
+                <tr><td><strong>2.2</strong> Tiềm năng ứng dụng thực tiễn</td><td>5đ</td><td>Ước tính quy mô nhu cầu (<strong>TAM-SAM-SOM</strong> hoặc số người dùng tiềm năng) có căn cứ.</td></tr>
+                <tr><td><strong>2.3</strong> Tác động dự kiến</td><td>5đ</td><td>Tác động kinh tế, năng suất, chi phí, dịch vụ hoặc xã hội; có chỉ số &amp; giả định rõ.</td></tr>
+                <tr><td><strong>3.1</strong> Phân tích bối cảnh cạnh tranh</td><td>5đ</td><td>So sánh giải pháp hiện có/truyền thống về ưu điểm, hạn chế và khoảng trống thị trường.</td></tr>
+                <tr><td><strong>3.2</strong> Tính khác biệt &amp; lợi thế</td><td>5đ</td><td>Chứng minh không trùng lặp hoặc <strong>khác biệt ≥ 30% tính năng cốt lõi</strong> so với thị trường/OSS.</td></tr>
+                <tr><td><strong>3.3</strong> Mô hình tạo giá trị &amp; GTM</td><td>5đ</td><td>Cách tạo/duy trì giá trị và tiếp cận khách hàng/đơn vị triển khai.</td></tr>
+                <tr><td><strong>4.1</strong> Cơ sở ứng dụng AI</td><td>5đ</td><td>Lý giải thuyết phục vai trò AI &amp; lợi thế so với cách làm phi-AI.</td></tr>
+                <tr><td><strong>4.2</strong> Phương pháp &amp; công nghệ AI</td><td><strong>15đ</strong></td><td>Lựa chọn công nghệ có cơ sở, phân tích ưu/nhược, phối hợp VNPT AI (chính) &amp; công nghệ mở rộng (nếu cần).</td></tr>
+                <tr><td><strong>4.3</strong> Đánh giá chất lượng AI</td><td>5đ</td><td>Chỉ số đo lường, phương pháp kiểm thử và mục tiêu chất lượng đầu ra AI theo nghiệp vụ.</td></tr>
+                <tr><td><strong>5.1</strong> Thiết kế chức năng &amp; luồng</td><td>5đ</td><td>Chức năng cốt lõi, luồng nghiệp vụ và luồng tương tác rõ ràng.</td></tr>
+                <tr><td><strong>5.2</strong> Kiến trúc giải pháp</td><td>5đ</td><td>Sơ đồ tổng thể, thành phần, luồng dữ liệu và cơ chế tích hợp API AI.</td></tr>
+                <tr><td><strong>5.3</strong> Phạm vi MVP Vòng 2</td><td>5đ</td><td>Ưu tiên tính năng thiết yếu chứng minh giá trị cốt lõi, khả thi trong 4 ngày.</td></tr>
+                <tr><td><strong>6.1</strong> Tính khả thi về dữ liệu</td><td>5đ</td><td>Nguồn dữ liệu, khả năng tiếp cận, xử lý và quyền sử dụng hợp pháp.</td></tr>
+                <tr><td><strong>6.2</strong> Quản trị rủi ro &amp; tuân thủ</td><td>5đ</td><td>Nhận diện rủi ro dữ liệu, bảo mật, bản quyền, sai lệch AI &amp; giải pháp giảm thiểu.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top: 10px;"><strong>Lộ trình tiếp theo nếu qua Vòng 1:</strong></p>
+          <ul>
+            <li><strong>27/12/2026:</strong> Chấm bài Vòng 1. <strong>29/12/2026 (21:00):</strong> Công bố tên Top 20 (không công khai điểm số).</li>
+            <li><strong>Vòng 2 – Hack It Up (30/12/2026 – 02/01/2027):</strong> Top 20 nhận API Key VNPT AI xây dựng MVP chạy được + tài liệu thuyết minh MVP song ngữ VI/EN (video không bắt buộc).</li>
+            <li><strong>04/01/2027:</strong> Công bố Top 05. <strong>07/01/2027 (Chung kết):</strong> Điểm chung cuộc = <strong>80% điểm Vòng 2 + 20% điểm Đêm Chung Kết</strong> (10 phút thuyết trình + Q&amp;A).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>2. Danh mục đầy đủ 10 tài nguyên VNPT AI &amp; giới hạn kỹ thuật thực tế</summary>
+        <div class="details-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Sản phẩm</th>
+                  <th>Tài nguyên / API cung cấp</th>
+                  <th>Giới hạn kỹ thuật BTC xác nhận</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td><strong>VNPT eKYC</strong></td><td>OCR giấy tờ tùy thân, Liveness card, Liveness face, Mask face, Compare face, Compare general</td><td>Cấp key ở Vòng 2.</td></tr>
+                <tr><td>2</td><td><strong>vnFace</strong></td><td>Quản lý dữ liệu khuôn mặt, lấy lịch sử check-in/điểm danh, gửi thông báo OTT</td><td>Cấp key ở Vòng 2.</td></tr>
+                <tr><td>3</td><td><strong>SmartVoice</strong></td><td>STT, TTS, Tóm tắt hội thoại (STT + GenAI)</td><td>STT: file audio có sẵn tối đa <strong>250MB</strong>, đa vùng miền; <strong>không</strong> WebSocket, <strong>không</strong> diarization, <strong>không</strong> phân tích cảm xúc. TTS: <strong>không</strong> streaming. <strong>Không</strong> VAD/endpointing/barge-in.</td></tr>
+                <tr><td>4</td><td><strong>SmartBot</strong></td><td>SmartBot platform (cấu hình + API hội thoại), SmartBot nâng cao (LLM trên tài liệu nạp vào)</td><td>PDF qua kho tri thức chỉ bóc tách nội dung. LLM hỗ trợ <strong>Tool Calling</strong> (template agentic); <strong>không</strong> SSE streaming &amp; <strong>không</strong> JSON schema gốc (xử lý qua prompting/custom tool).</td></tr>
+                <tr><td>5</td><td><strong>SmartReader</strong></td><td>OCR tài liệu scan/ảnh chụp, bóc tách thông tin giấy tờ có mẫu, tóm tắt văn bản</td><td>Nhận trực tiếp PDF nhiều trang, tối đa <strong>5.000 trang/file</strong> (đọc được ảnh trang PDF &amp; bảng biểu).</td></tr>
+                <tr><td>6</td><td><strong>vnSocial</strong></td><td>Tài khoản lấy trending, Sentiment Analysis API</td><td>Phục vụ theo dõi &amp; phân tích cảm xúc bình luận/bài đăng.</td></tr>
+                <tr><td>7</td><td><strong>SmartVision</strong></td><td>Phát hiện người, phát hiện phương tiện, phát hiện khuôn mặt</td><td>Thị giác máy tính trên khung hình camera giám sát.</td></tr>
+                <tr><td>8</td><td><strong>SmartUX</strong></td><td>Tài khoản + SDK tích hợp web/app (giao diện thích ứng theo hành vi)</td><td><strong>Không có API</strong> riêng (dùng SDK).</td></tr>
+                <tr><td>9</td><td><strong>GenAI ROBOT</strong></td><td>Môi trường giả lập Robot + SDK: kết nối/giám sát trạng thái, di chuyển tự động, sạc pin, cảm biến an toàn</td><td>Dùng môi trường giả lập &amp; SDK BTC cung cấp ở Vòng 2.</td></tr>
+                <tr><td>10</td><td><strong>Camera AI</strong></td><td>Dữ liệu metadata trích xuất từ luồng video streaming</td><td>Khai thác metadata phục vụ phân tích/điều phối vận hành.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top: 8px;">Lưu ý: Được phép kết hợp công nghệ bên ngoài (Big Tech, mã nguồn mở, bên thứ ba, workflow cục bộ) nhưng <strong>VNPT AI phải giữ vai trò chính</strong>, mã nguồn mở phải ghi rõ license, và ở Vòng 2 cần xác nhận với BTC trước khi đưa vào MVP.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Khung sườn Proposal 9 mục (map 1-1 với 100 điểm)</summary>
+        <div class="details-body">
+          <ol>
+            <li><strong>Tóm tắt giải pháp (Executive Summary):</strong> 1 đoạn ngắn nêu tên giải pháp, mã đề, người dùng, giá trị và 1–2 API VNPT AI chính.</li>
+            <li><strong>Bài toán &amp; Đối tượng mục tiêu (Map 1.1–1.3 · 20đ):</strong> Mô tả nỗi đau thực tế, persona cụ thể, nguyên nhân gốc và số liệu/nguồn trích dẫn xác thực.</li>
+            <li><strong>Giá trị đề xuất, Quy mô &amp; Tác động (Map 2.1–2.3 · 15đ):</strong> Bảng ước tính TAM-SAM-SOM, KPI tác động (thời gian, chi phí, sai sót) và giả định tính toán.</li>
+            <li><strong>Bối cảnh cạnh tranh &amp; Lợi thế khác biệt (Map 3.1–3.3 · 15đ):</strong> Bảng so sánh 3–4 đối thủ/cách làm cũ, chứng minh <strong>khác biệt ≥ 30%</strong>, mô hình kinh doanh &amp; GTM.</li>
+            <li><strong>Phương pháp &amp; Công nghệ AI (Map 4.1–4.2 · 20đ):</strong> Lý do dùng AI, vai trò từng API VNPT AI, lý do không chọn tính năng không hỗ trợ, và công nghệ bổ trợ (kèm license).</li>
+            <li><strong>Đánh giá chất lượng AI (Map 4.3 · 5đ):</strong> Bảng metric (VD: Accuracy/F1/CER/latency), bộ dữ liệu kiểm thử và tiêu chí chấp nhận.</li>
+            <li><strong>Thiết kế chức năng &amp; Kiến trúc hệ thống (Map 5.1–5.2 · 10đ):</strong> 2 sơ đồ khối (Luồng nghiệp vụ + Kiến trúc dữ liệu/tích hợp API).</li>
+            <li><strong>Phạm vi MVP Vòng 2 – 4 ngày (Map 5.3 · 5đ):</strong> Bảng "Làm trong 4 ngày" vs "Để sau Vòng 2", kế hoạch từng ngày 30/12–02/01.</li>
+            <li><strong>Dữ liệu, Rủi ro &amp; Tuân thủ (Map 6.1–6.2 · 10đ):</strong> Nguồn dữ liệu hợp pháp, bảo mật PII theo <strong>Nghị định 13/2023/NĐ-CP</strong>, human-in-the-loop giảm hallucination.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. Chi tiết Form nộp bài Portal, Giải thưởng 1,5 tỷ &amp; Liên kết chính thức</summary>
+        <div class="details-body">
+          <p><strong>Form nộp bài Portal</strong> (đang đăng nhập: <code>[email đã ẩn]</code>):</p>
+          <ul>
+            <li><strong>Chủ đề dự thi (bắt buộc):</strong> Nhập số thứ tự từ <code>1</code> đến <code>6</code> (input type number).</li>
+            <li><strong>Tài liệu dự thi:</strong> Định dạng <code>.docx</code>, <code>.pptx</code>, <code>.pdf</code>, <code>.xls</code>, <code>.xlsx</code>; tổng dung lượng <strong>không quá 50MB</strong>. <em>(Theo hỗ trợ kỹ thuật BTC, hệ thống nhận tới 4 file như 2 .docx + 2 .pptx cho song ngữ).</em></li>
+            <li><strong>Video thuyết minh:</strong> Không bắt buộc (dán link; nếu dùng Google Drive cần bật quyền xem cho BGK).</li>
+            <li><strong>2 checkbox cam kết bắt buộc:</strong> (1) Tự phát triển, không vi phạm SHTT; (2) Cho phép BTC dùng tài liệu/video để chấm thi &amp; truyền thông phi thương mại.</li>
+          </ul>
+          <p style="margin-top: 10px;"><strong>Cơ cấu giải thưởng (tổng 1,5 tỷ đồng):</strong></p>
+          <ul>
+            <li><strong>Giải Nhất:</strong> 150.000.000 VNĐ tiền mặt + Voucher VNPT AI 150.000.000 VNĐ + Voucher VNPT Cloud 60.000.000 VNĐ.</li>
+            <li><strong>Giải Nhì:</strong> 100.000.000 VNĐ tiền mặt + Voucher VNPT AI 100.000.000 VNĐ + Voucher VNPT Cloud 40.000.000 VNĐ.</li>
+            <li><strong>Giải Ba:</strong> 50.000.000 VNĐ tiền mặt + Voucher VNPT AI 50.000.000 VNĐ + Voucher VNPT Cloud 30.000.000 VNĐ.</li>
+            <li><strong>Quyền SHTT:</strong> Đội thi giữ toàn quyền SHTT với sản phẩm, mã nguồn và ý tưởng.</li>
+          </ul>
+          <p style="margin-top: 10px;"><strong>Liên kết chính thức:</strong></p>
+          <ul>
+            <li>Trang chủ &amp; thể lệ: <a href="https://vnptai.io/sovereign-intelligence-now">https://vnptai.io/sovereign-intelligence-now</a></li>
+            <li>Portal nộp bài Track 1: <a href="https://hackathon.vnptai.io/track-1">https://hackathon.vnptai.io/track-1</a></li>
+            <li>Kho ghi hình Training Week (23/12 &amp; cập nhật 24/12): <a href="https://drive.google.com/drive/folders/11kJWAE_uJhDSYsMe12ef2nt-w7wl_epm?usp=sharing">Google Drive Training Week</a></li>
+            <li>Kênh Telegram thông báo: <a href="https://web.telegram.org/a/#-1005923517104">VNPT AI Hackathon 2026 Channel</a> · Nhóm thảo luận: <a href="https://t.me/vnptaihackathon2026">t.me/vnptaihackathon2026</a></li>
+            <li>Group Facebook: <a href="https://www.facebook.com/groups/1386727959742158?locale=vi_VN">Facebook Group</a> · Email BTC: <code>vnptai.hackathon@vnpt.vn</code></li>
+          </ul>
+          <p class="muted" style="margin-top: 8px;">Lưu ý chưa có phản hồi từ BTC trên Telegram (tính đến 16:17 ngày 26/12): có hỗ trợ VNPT Cloud để deploy web cho Track 1 không, slide có bắt buộc thêm tiếng Anh không (nên làm song ngữ cả 2 để an toàn tuyệt đối), và sát giờ đóng cổng còn thêm thành viên được không (trên web ghi không đổi thành viên sau khi xác nhận đăng ký).</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Zone 7: Decision / Next Action Box -->
+    <section id="decision" class="card action-box">
+      <span class="badge badge-info">👉 CẦN BẠN CHỐT</span>
+      <h2>Bước tiếp theo</h2>
+      <ul class="option-list">
+        <li><span class="option-key">A.</span> <strong>(Khuyến nghị) Chốt đề &amp; lên khung Proposal ngay</strong> — nhắn mình số đề bạn chọn (<code>01</code>–<code>06</code>) + thế mạnh/ý tưởng sơ bộ (hoặc bảo mình đề xuất 3 ý tưởng sắc nhất) để mình soạn ngay <strong>dàn ý + nội dung Proposal song ngữ Việt–Anh</strong> bám sát 100đ.</li>
+        <li><span class="option-key">B.</span> <strong>Chấm thử &amp; vá lỗ hổng bản nháp hiện có</strong> — gửi nháp ý tưởng hoặc tài liệu để mình chấm theo đúng 17 tiểu mục và chỉ rõ chỗ cần bù để vượt 70đ.</li>
+        <li><span class="option-key">C.</span> <strong>Tự viết theo checklist</strong> — dùng checklist lưu tự động ngay trên báo cáo này, quay lại khi cần dịch thuật ngữ tiếng Anh hoặc vẽ sơ đồ kiến trúc.</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">Tài liệu HTML độc lập — hoạt động offline, không dùng CDN ngoài. Dữ liệu tổng hợp lúc 16:36 ngày 26/12/2026 từ Telegram BTC, vnptai.io và hackathon.vnptai.io.</p>
+  </main>
+
+  <script>
+    (function () {
+      const THEME_KEY = "adhd-html-theme";
+      const docId = document.body.getAttribute("data-doc-id") || "default-doc";
+      const TASK_KEY = "adhd-html-tasks:" + docId;
+      const toggleBtn = document.getElementById("themeToggle");
+      const root = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          toggleBtn.textContent = "☀️ Giao diện sáng";
+        } else {
+          root.removeAttribute("data-theme");
+          toggleBtn.textContent = "🌙 Giao diện tối";
+        }
+      }
+
+      if (localStorage.getItem(THEME_KEY) === "dark") {
+        applyTheme("dark");
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem(THEME_KEY, nextTheme);
+      });
+
+      /* Persist interactive checklist state per document ID */
+      let savedTasks = {};
+      try {
+        savedTasks = JSON.parse(localStorage.getItem(TASK_KEY) || "{}");
+      } catch (err) {
+        savedTasks = {};
+      }
+
+      const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"][data-task-id]');
+      checkboxes.forEach(function (box) {
+        const id = box.getAttribute("data-task-id");
+        const row = box.closest("li");
+        if (savedTasks[id]) {
+          box.checked = true;
+          if (row) row.classList.add("is-done");
+        }
+        box.addEventListener("change", function () {
+          savedTasks[id] = box.checked;
+          if (row) row.classList.toggle("is-done", box.checked);
+          localStorage.setItem(TASK_KEY, JSON.stringify(savedTasks));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

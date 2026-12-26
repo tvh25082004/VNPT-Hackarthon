@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo Tổng hợp 7 Buổi Training Week — VNPT AI Hackathon 2026</title>
+  <style>
+    /* Theme tokens: warm calm light default + muted dark mode */
+    :root {
+      --bg: #FAFAF8;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F4F0;
+      --text: #1F2937;
+      --text-muted: #4B5563;
+      --border: #E5E7EB;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      /* Muted semantic accents (max 4 roles) */
+      --ok: #0F766E;
+      --ok-soft: #E6F4F1;
+      --info: #2563EB;
+      --info-soft: #EFF6FF;
+      --warn: #B45309;
+      --warn-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #14171C;
+      --surface: #1E242D;
+      --surface-soft: #252C37;
+      --text: #E5E7EB;
+      --text-muted: #9CA3AF;
+      --border: #323B49;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+      --ok: #2DD4BF;
+      --ok-soft: rgba(45, 212, 191, 0.14);
+      --info: #60A5FA;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 64px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.62rem;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--ok);
+    }
+
+    /* Sticky Quick Jump Nav */
+    .quick-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-nav a {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      background: var(--surface-soft);
+    }
+
+    .quick-nav a:hover {
+      color: var(--text);
+      background: var(--info-soft);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.5;
+      background: var(--info-soft);
+      color: var(--info);
+      vertical-align: middle;
+    }
+
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
+    }
+
+    .tldr-card {
+      border-left: 5px solid var(--ok);
+    }
+
+    .action-box {
+      border-left: 5px solid var(--info);
+      background: var(--surface);
+    }
+
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--info);
+      word-break: break-word;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .kpi-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--ok);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .checklist li.is-done label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Severity Finding Cards */
+    .finding-group-label {
+      display: inline-block;
+      margin-top: 14px;
+      margin-bottom: 2px;
+    }
+
+    .finding {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--info);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      margin-top: 10px;
+    }
+
+    .finding-danger { border-left-color: var(--danger); }
+    .finding-warn { border-left-color: var(--warn); }
+    .finding-ok { border-left-color: var(--ok); }
+
+    .finding-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .finding ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.94rem;
+    }
+
+    .finding li {
+      margin-bottom: 4px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row td {
+      background: var(--ok-soft);
+    }
+
+    /* Collapsible Session Details */
+    details {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+
+    details:first-of-type {
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "▸ ";
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    details[open] summary::before {
+      content: "▾ ";
+    }
+
+    details .details-body {
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+
+    .sub-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .sub-block:first-child {
+      margin-top: 0;
+    }
+
+    .sub-block h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+    }
+
+    .sub-block ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .sub-block li {
+      margin-bottom: 5px;
+    }
+
+    /* Decision Options */
+    .option-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0 0;
+    }
+
+    .option-list li {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .option-key {
+      display: inline-block;
+      min-width: 24px;
+      font-weight: 700;
+      color: var(--info);
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-word;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        color: #111827;
+        padding: 0;
+      }
+      .quick-nav,
+      .theme-toggle {
+        display: none;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      details {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body data-doc-id="vnptai-training-week-7-sessions-2026-12-26">
+  <main class="container">
+    <header class="header">
+      <div>
+        <div class="header-meta">
+          <span class="badge badge-ok">🟢 7/7 PHIÊN ĐÃ TỔNG HỢP</span>
+          <span class="muted">2026-12-26 · Dữ liệu hỏi đáp trực tiếp qua Gemini</span>
+        </div>
+        <h1>Báo cáo Tổng hợp 7 Buổi Training Week — VNPT AI Hackathon 2026</h1>
+        <p class="subtitle">Tương tác hỏi đáp 7 phiên đào tạo: Mỗi mục làm gì, BTC hỗ trợ gì &amp; cách áp dụng cho Track 1 (The Dreamer)</p>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Đổi giao diện sáng tối">
+        🌙 Giao diện tối
+      </button>
+    </header>
+
+    <nav class="quick-nav" aria-label="Điều hướng nhanh">
+      <a href="#tldr">Kết luận</a>
+      <a href="#metrics">Chỉ số</a>
+      <a href="#findings">Điểm nhấn</a>
+      <a href="#data">So sánh 7 mục</a>
+      <a href="#actions">Hành động</a>
+      <a href="#details">Chi tiết 7 mục</a>
+      <a href="#decision">Cần chốt</a>
+    </nav>
+
+    <!-- Zone 1: Executive TL;DR / Verdict Card -->
+    <section id="tldr" class="card tldr-card">
+      <span class="badge badge-ok">TL;DR · ĐỌC 3 GIÂY</span>
+      <h2>Kết luận nhanh</h2>
+      <p><strong>Cả 7 buổi hợp thành 1 bộ công cụ đầy đủ cho Track 1 (5 nền tảng AI + 1 chuyên đề UX + 1 đề bài tài trợ Đấu thầu) — nhưng KHÔNG phải mọi thứ nhắc trong video đều mở API trực tiếp, nên cần chọn đúng năng lực thật để viết Proposal khả thi.</strong></p>
+      <ul>
+        <li><strong>Điểm sáng:</strong> Được dùng linh hoạt (kết hợp thêm công cụ ngoài), <code>Smartbot</code> không chặn token cứng ở Track 1, riêng <strong>Đề 06 (GAPV)</strong> cấp 3 bộ HSMT giả lập + có giải thưởng riêng.</li>
+        <li><strong>Lưu ý lớn nhất:</strong> <code>AI Camera</code> năm nay <strong>không có API</strong> (chỉ cấp 2 video cố định + file Metadata mờ mặt); <code>Robot giả lập</code> <strong>chỉ mô phỏng di chuyển</strong>; <code>API Voice</code> trong cuộc thi hẹp hơn bản thương mại.</li>
+        <li><strong>Nên ưu tiên xem trước:</strong> <strong>UX Sản Phẩm AI</strong> (từ BGK Nguyễn Huy Hoàng — áp dụng cho mọi đề) + <strong>API LLM</strong> (xương sống đa số đề) + <strong>Training GAPV</strong> nếu chọn Đề 06.</li>
+      </ul>
+    </section>
+
+    <!-- Zone 2: KPI Strip -->
+    <section id="metrics" class="card">
+      <h2>Chỉ số chính</h2>
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-value">7 phiên</div>
+          <div class="kpi-label">Đã hỏi đáp đầy đủ</div>
+          <span class="badge badge-ok">100% hoàn tất</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">5 nền tảng</div>
+          <div class="kpi-label">LLM, eKYC, Voice, Camera, Robot</div>
+          <span class="badge badge-info">Hệ sinh thái VNPT</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">2 chuyên đề</div>
+          <div class="kpi-label">UX Sản phẩm AI &amp; GAPV</div>
+          <span class="badge badge-warn">Ăn điểm BGK</span>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-value">Vòng 2</div>
+          <div class="kpi-label">Cấp key/dữ liệu cho Top 20</div>
+          <span class="badge badge-danger">Track 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 3: Key Findings by Priority -->
+    <section id="findings" class="card">
+      <h2>Phát hiện &amp; Điểm nhấn chính theo ưu tiên</h2>
+
+      <span class="badge badge-danger finding-group-label">🔴 Ưu tiên cao — Giới hạn thật &amp; Sai lệch cần tránh</span>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">1. API Voice &amp; Smart Vision có khác biệt giữa video và phạm vi cấp thực tế</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Video <code>API Voice</code> nhắc diarization/cảm xúc/gRPC streaming mobile, nhưng BTC trên Telegram (#1039, #1287) chốt trong cuộc thi <strong>không cấp WebSocket, diarization, cảm xúc, TTS streaming</strong>. Video <code>AI Camera</code> cũng xác nhận <strong>không mở API</strong> (chỉ 2 video cố định, mặt đã làm mờ).</li>
+          <li><strong>Ảnh hưởng:</strong> Thiết kế Proposal phụ thuộc API không được cấp sẽ bị trừ điểm năng lực thực thi và kẹt ở Vòng 2.</li>
+          <li><strong>Đề xuất:</strong> Với Voice dùng luồng batch MP3 ≤ 250MB (tiếng Việt duy nhất); với Camera chỉ khai thác file Metadata (bbox, ID, thuộc tính, heatmap) — cấm ghép eKYC khuôn mặt.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">2. API LLM (Smartbot) không nhận PDF/ảnh và không có JSON Mode gốc</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Đi qua Smartbot chỉ nhận <strong>text</strong>; không có JSON Mode gốc (tỷ lệ đúng format bằng prompt &gt;95%, vẫn có &lt;5% lỗi); Thẻ API chỉ hỗ trợ <code>POST</code>.</li>
+          <li><strong>Ảnh hưởng:</strong> Gửi thẳng file PDF hoặc tin hoàn toàn vào JSON trả về sẽ gây sập luồng ở MVP Vòng 2.</li>
+          <li><strong>Đề xuất:</strong> Dùng <code>SmartReader</code> (hoặc OCR client qua Docker) bóc text trước; tắt streaming và viết bước <strong>validate + retry</strong> ở backend cho JSON đầu ra.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-danger">
+        <div class="finding-title">3. Robot giả lập thiếu Voice/Camera &amp; eKYC bắt buộc đi qua mã hash</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Bản giả lập <code>Robot GenAI</code> (Agent OS 0.4.7) chỉ mô phỏng di chuyển — không có giọng nói &amp; camera; app chạy trên robot bắt buộc Java/Kotlin (Android). Với <code>eKYC</code>, API nghiệp vụ không nhận ảnh trực tiếp.</li>
+          <li><strong>Ảnh hưởng:</strong> Lập team chỉ biết Python/Web sẽ vấp nếu định code trực tiếp app robot; gửi form-data thẳng vào OCR/Compare của eKYC sẽ lỗi 400.</li>
+          <li><strong>Đề xuất:</strong> Với Robot tách Web/Python làm điều phối gửi event xuống Android; với eKYC luôn theo luồng <code>Token → Add File → hash (5–7 ngày) → API nghiệp vụ</code>.</li>
+        </ul>
+      </div>
+
+      <span class="badge badge-warn finding-group-label">🟡 Cần lưu ý — Quy tắc hỗ trợ &amp; Bẫy làm sản phẩm</span>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">4. Bẫy “bán thịt sống” &amp; nhồi nhét quá nhiều tính năng (BGK UX)</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Anh Nguyễn Huy Hoàng (BGK) nhấn mạnh lỗi phổ biến là đi từ công nghệ rồi ép người dùng tự thao tác, để khung chat trống, hoặc hiện lỗi đỏ kỹ thuật (<code>502</code>).</li>
+          <li><strong>Ảnh hưởng:</strong> MVP nhiều tính năng nhưng không luồng nào chạy mượt đến đầu ra dùng ngay sẽ thua đội chỉ làm sâu 1 tính năng lõi.</li>
+          <li><strong>Đề xuất:</strong> Tập trung 1 key feature trọn vẹn, hiển thị trạng thái xử lý minh bạch và luôn dùng <strong>nút bấm xác nhận bởi con người</strong> cho thao tác nhạy cảm/gửi đi.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">5. Bốn ràng buộc cứng của Đề 06 (GAPV — Đấu thầu)</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> GAPV cấm đưa tài liệu mật lên chatbot công khai miễn phí; bắt buộc chỉ dùng dữ liệu công khai/giả lập và không để AI tự quyết nộp thầu.</li>
+          <li><strong>Ảnh hưởng:</strong> Thiếu trích dẫn trang gốc, thiếu xử lý khi AI không chắc chắn, hoặc ôm dàn trải cả 6 khâu đấu thầu sẽ mất điểm nặng.</li>
+          <li><strong>Đề xuất:</strong> Chọn sâu <strong>1 khâu</strong> (ưu tiên xử lý &amp; rà soát hồ sơ thầu), kèm trích dẫn nguồn gốc, Human-in-the-loop và mục README giải thích cách xử lý khi AI không chắc.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-warn">
+        <div class="finding-title">6. Phân biệt rõ hỗ trợ Track 1 vs Track 2 &amp; Quota ẩn</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Toàn bộ API/portal/dữ liệu mẫu chỉ mở cho <strong>Top 20 Track 1 ở Vòng 2</strong>; hạn mức 150 triệu token là của Track 2. eKYC, Robot, Camera không công bố quota số cụ thể trong video; Voice có daily quota &amp; cấm dùng nhầm token giữa TTS/STT.</li>
+          <li><strong>Ảnh hưởng:</strong> Dễ hiểu nhầm quota hoặc cạn lượt TTS ngay lúc demo Vòng 2 nếu gọi lặp các câu chào cố định.</li>
+          <li><strong>Đề xuất:</strong> Thiết kế cơ chế <strong>cache file audio TTS cố định</strong> ở server và tách rõ biến môi trường <code>TTS_TOKEN</code> vs <code>STT_TOKEN</code> trong kiến trúc.</li>
+        </ul>
+      </div>
+
+      <span class="badge badge-ok finding-group-label">🟢 Cơ hội ăn điểm — Đòn bẩy lớn từ 7 buổi</span>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">7. Đề 06 có 3 bộ HSMT giả lập + giải thưởng riêng từ đơn vị ra đề</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> GAPV cung cấp sẵn 3 bộ HSMT (ngắn, trung bình, cài bẫy) + nguồn mời thầu công khai + giải thưởng riêng bổ sung ngoài giải chung (được phép dự thi nhiều đề).</li>
+          <li><strong>Ảnh hưởng:</strong> Tiết kiệm công tìm dữ liệu thật, dễ đo Ground Truth (độ chính xác trích dẫn/bắt yêu cầu) để ăn trọn điểm Tiêu chí 4.3 &amp; 6.1.</li>
+          <li><strong>Đề xuất:</strong> Phối hợp <code>SmartReader</code> (trả vị trí chữ + độ tin cậy) + <code>Smartbot RAG</code> để làm trợ lý rà soát HSMT có trích dẫn và đề xuất khắc phục.</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">8. Smartbot Track 1 không chặn token cứng &amp; được bọc công cụ ngoài</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> BTC mở gói request đủ dùng (có thể xin mở thêm) và xác nhận không phải sửa lõi Smartbot hay dùng 100% sản phẩm VNPT AI.</li>
+          <li><strong>Ảnh hưởng:</strong> Bạn có thể giữ Smartbot/VNPT AI làm lõi chủ quyền và bọc thêm LangChain, LangGraph, n8n, Docker để tăng tốc MVP.</li>
+          <li><strong>Đề xuất:</strong> Nêu rõ phần lõi VNPT AI + phần bọc ngoài (kèm license mã nguồn mở) trong Proposal Vòng 1 để tối đa hóa Tiêu chí 4 (25đ).</li>
+        </ul>
+      </div>
+
+      <div class="finding finding-ok">
+        <div class="finding-title">9. Mẹo ghi điểm trực tiếp từ giám khảo &amp; nhà tài trợ</div>
+        <ul>
+          <li><strong>Vấn đề:</strong> Diễn giả GAPV gợi ý hỏi trực tiếp <strong>3 người làm Presales/chào thầu</strong> để xác thực nỗi đau; BGK UX nhắc đội thắng 2025 demo <strong>2 màn hình song song</strong> đi thẳng vào kết quả.</li>
+          <li><strong>Ảnh hưởng:</strong> Dữ liệu phỏng vấn thật giúp ăn trọn 10đ mục 1.3; demo thực dụng thuyết phục hơn slide liệt kê tính năng.</li>
+          <li><strong>Đề xuất:</strong> Đưa trích dẫn khảo sát người dùng thật + kịch bản demo end-to-end 1 ngày làm việc (storytelling) ngay từ bản Proposal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Zone 4: Quick Comparison Table of All 7 Sessions -->
+    <section id="data" class="card">
+      <h2>Bảng so sánh nhanh 7 mục Training Week</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th># &amp; Tên mục</th>
+              <th>Làm được gì (Chức năng chính)</th>
+              <th>BTC / Diễn giả hỗ trợ gì</th>
+              <th>Phù hợp đề Track 1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. API LLM</strong><br><span class="muted">23/12</span></td>
+              <td>LLM thuần Việt bọc qua <code>Smartbot</code>; RAG (Ngân hàng dữ liệu), gọi trực tiếp 3 mức model, Agentic AI trên Flowise; context ~65K token.</td>
+              <td>Tài khoản Smartbot (<code>Bot ID</code> + 3 token), API <code>conversation / assistant/stream</code>, tài liệu public, template sẵn; request đủ dùng (xin thêm được).</td>
+              <td>Tất cả đề <code>01–06</code> (xương sống hội thoại &amp; suy luận)</td>
+            </tr>
+            <tr>
+              <td><strong>2. eKYC VNPT</strong><br><span class="muted">23/12</span></td>
+              <td>6 API: OCR giấy tờ (~99%), Liveness Card/Face (2D/3D chuẩn ISO), Compare Face/General (&lt;1s), Mask Face.</td>
+              <td>Tài khoản Web Portal eKYC cho Top 20 Track 1, 6 API nghiệp vụ + Add File + lấy token, tài liệu API chi tiết, hỗ trợ Telegram.</td>
+              <td><code>01</code> BFSI, <code>04</code> Dịch vụ công, mở rộng <code>02</code>/<code>03</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. VNPT AI Camera</strong><br><span class="muted">24/12</span></td>
+              <td>Dữ liệu Smart Vision trích xuất sẵn: bbox, tracking ID, thuộc tính người (vai trò, giới tính, quần áo), Heatmap mật độ.</td>
+              <td><strong>Không mở API.</strong> Cấp 2 video mẫu (~5 phút: siêu thị &amp; cửa hàng tiện lợi) + file Metadata &amp; tài liệu cấu trúc dữ liệu cho Top 20.</td>
+              <td><code>05</code> Physical AI (bán lẻ, hàng đợi, điều phối nhân sự)</td>
+            </tr>
+            <tr>
+              <td><strong>4. UX Sản Phẩm AI</strong><br><span class="muted">24/12</span></td>
+              <td>Tư duy thiết kế sản phẩm AI (“bát phở nóng”), case study VNPT Go Connect, phân định Voice vs nút bấm, bộ chỉ số đo trải nghiệm.</td>
+              <td>Tư vấn trực tiếp từ BGK Nguyễn Huy Hoàng; gợi ý tham chiếu bộ tiêu chuẩn Microsoft/Google AI Agent. (Không cấp API/code riêng).</td>
+              <td>Áp dụng cho <strong>mọi đề</strong> <code>01–06</code> (Proposal &amp; Demo)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Robot GenAI</strong><br><span class="muted">24/12</span></td>
+              <td>6 nhóm năng lực SDK trên dòng Orion Star: di chuyển, bản đồ/tuần tra, bám người, camera, giọng nói 3 miền, pin/cảm biến an toàn.</td>
+              <td>SDK Agent OS 0.4.7, <strong>giả lập di chuyển</strong> + bản đồ chuẩn dùng chung Vòng 2, 1 robot thật (dùng theo khung giờ), tài liệu &amp; sample tích hợp.</td>
+              <td><code>05</code> Physical AI (ngân hàng, hành chính công, bệnh viện)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>6. Training GAPV</strong><br><span class="muted">24/12 · Đề 06</span></td>
+              <td>Giải mã 6 khâu đấu thầu (Radar, đọc HSMT, khớp giải pháp–giá, thư viện tri thức, tổ chấm ảo, phân tích thắng–thua).</td>
+              <td><strong>3 bộ HSMT giả lập</strong> (ngắn, trung bình, cài bẫy), nguồn mời thầu công khai, kênh hỏi đáp trực tiếp + <span class="badge badge-ok">Giải riêng</span>.</td>
+              <td><code>06</code> AI-Powered Bidding (kết hợp <code>SmartReader</code> + LLM)</td>
+            </tr>
+            <tr>
+              <td><strong>7. API Voice</strong><br><span class="muted">23/12</span></td>
+              <td>TTS 3 miền (MOS ~3,8/4, cơ bản &amp; nâng cao), STT tiếng Việt (~95%, file ≤ 250MB), AI tóm tắt hội thoại/cuộc họp.</td>
+              <td>3 thông số token riêng cho TTS/STT, tài liệu tích hợp API, hỗ trợ admin/Telegram. (Lưu ý: <em>phạm vi thi hạn chế hơn video</em>).</td>
+              <td><code>02</code> Y tế, <code>01</code> Callbot, <code>04</code> Kiosk/Hành chính công</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Zone 5: Action Plan Checklist -->
+    <section id="actions" class="card">
+      <h2>Đề xuất hành động khai thác 7 buổi</h2>
+      <p class="muted">Tick để lưu tiến độ trực tiếp trên trình duyệt.</p>
+
+      <h3>🔴 Làm ngay cho Proposal Vòng 1</h3>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="tw-v1-1" data-task-id="tw-v1-1">
+          <label for="tw-v1-1"><strong>Soi lại Proposal qua lăng kính UX “bát phở nóng”:</strong> Trả lời rõ 4 câu hỏi (khách hàng là ai, nỗi đau gì, khó ra sao, kết quả dùng ngay là gì) trước khi nói công nghệ.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="tw-v1-2" data-task-id="tw-v1-2">
+          <label for="tw-v1-2"><strong>Loại bỏ tính năng vượt phạm vi cấp thực tế:</strong> Bỏ WebSocket/diarization/cảm xúc Voice, bỏ eKYC ghép AI Camera, bỏ upload PDF thẳng vào Smartbot.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="tw-v1-3" data-task-id="tw-v1-3">
+          <label for="tw-v1-3"><strong>Thêm cơ chế Human-in-the-loop &amp; Bảo mật:</strong> Chỉ rõ bước nào AI làm nháp, bước nào con người bấm duyệt, và cách xử lý khi AI sai/không chắc (đặc biệt nếu làm Đề 06).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="tw-v1-4" data-task-id="tw-v1-4">
+          <label for="tw-v1-4"><strong>Đưa số liệu xác thực &amp; chỉ số đo lường:</strong> Nếu kịp, hỏi nhanh 2–3 người dùng thực tế + đặt KPI cụ thể (tỷ lệ bắt yêu cầu, latency, độ chính xác JSON/OCR, tỷ lệ hoàn thành tác vụ).</label>
+        </li>
+      </ul>
+
+      <h3>🟡 Chuẩn bị cho MVP Vòng 2 (nếu vào Top 20)</h3>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="tw-v2-1" data-task-id="tw-v2-1">
+          <label for="tw-v2-1"><strong>Chuẩn bị khung xử lý an toàn cho API:</strong> Validator + retry cho JSON từ LLM; cache audio TTS câu lặp lại; tách riêng token TTS/STT; làm luồng upload hash 5–7 ngày cho eKYC.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="tw-v2-2" data-task-id="tw-v2-2">
+          <label for="tw-v2-2"><strong>Tập trung làm mượt 1 luồng end-to-end:</strong> Không tham tính năng; dựng kịch bản demo theo câu chuyện 1 ngày làm việc thực tế (hoặc 2 màn hình song song như quán quân 2025).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="tw-v2-3" data-task-id="tw-v2-3">
+          <label for="tw-v2-3"><strong>Thiết kế UI minh bạch trạng thái:</strong> Hiển thị tiến trình từng bước AI đang xử lý thay vì khung chat trống; viết thông báo lỗi thân thiện bằng tiếng Việt tự nhiên.</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Zone 6: Deep Per-Session Breakdown (7 Collapsed Details Blocks) -->
+    <section id="details" class="card">
+      <h2>Chi tiết từng buổi trong 7 mục Training Week</h2>
+      <p class="muted">Mỗi mục được tổng hợp trực tiếp từ cả bản tóm tắt ban đầu lẫn câu hỏi tương tác 4 ý với video gốc trên Gemini.</p>
+
+      <!-- Session 1: API LLM -->
+      <details>
+        <summary>1. API LLM (23/12 · Diễn giả: Trịnh Phú Quang)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Chức năng &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>Lõi VNPT AI:</strong> LLM tinh chỉnh trên dữ liệu thuần Việt, bọc qua nền tảng <strong>VNPT Smartbot</strong> (kết hợp RAG/Ngân hàng dữ liệu). Hệ sinh thái liên quan: Smart Voice, Callbot, SmartReader.</li>
+              <li><strong>Template Trợ lý GenAI (cơ bản):</strong> (a) RAG qua Thẻ Tri thức; (b) Gọi trực tiếp LLM (OpenAI-compatible) qua biến <code>sys.any</code> + Thẻ LLM Action (3 mức: <em>Giới hạn</em>, <em>Cân bằng</em>, <em>Nâng cao</em>); (c) Thẻ Đặt câu hỏi &amp; Thẻ API.</li>
+              <li><strong>Template Agentic AI (Flowise):</strong> Kéo thả luồng mặc định <em>Extract History → Viết lại câu → Tra tài liệu → Rerank top 10 chunks → Chắt lọc → Tổng hợp</em>; tự khai báo thêm Tools.</li>
+              <li><strong>Input / Output:</strong> Gửi <code>sender_text</code>, <code>Bot ID</code>, 3 token (<code>Token ID</code>, <code>Access Token</code>, <code>Token Key</code>) tới <code>conversation / assistant/stream</code>; output nằm trong <code>card_data</code> (text/voice, đa kênh Web/Zalo/Messenger/Telegram/Viber).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>API &amp; Tài khoản:</strong> Cấp tài khoản Smartbot + 3 mức model cho Track 1 ở Vòng 2 (SDK &amp; sandbox riêng: video không đề cập).</li>
+              <li><strong>Tài liệu:</strong> Public API docs (có thể đưa cho AI đọc nhanh để tích hợp), template/prompt mẫu trong Smartbot; Flowise tự xem tài liệu gốc.</li>
+              <li><strong>Quota &amp; Mentor:</strong> Không chặn token cứng trên Smartbot (request đủ dùng, có thể xin mở thêm); 150M token/ngày là của Track 2. Diễn giả hỗ trợ trực tiếp qua kênh chính thức.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Bẫy cần tránh</h4>
+            <ul>
+              <li><strong>Chỉ nhận text:</strong> Smartbot không nhận trực tiếp PDF/ảnh — phải tự bóc text ở client (Docker/SmartReader) trước khi gửi.</li>
+              <li><strong>Không có JSON Mode gốc:</strong> Tắt streaming, ép format bằng prompt (ngoặc vuông <code>[...]</code>); tỷ lệ đúng &gt;95% (&lt;5% lỗi) nên <strong>bắt buộc có validate/retry ở backend</strong>.</li>
+              <li><strong>Quy tắc Prompt &amp; API:</strong> Prompt chức năng cần đủ 4 trường (<code>query</code>, điểm bắt đầu, điểm kết thúc, <code>content</code>). Thẻ API chỉ hỗ trợ <code>POST</code> (không GET/DELETE).</li>
+              <li><strong>Context &amp; Tham số:</strong> Context ~65.000 tokens (giảm khi bật lịch sử 5 lượt chat). Không hỗ trợ seed/cache (workaround: đẩy cặp Q&amp;A chuẩn vào Ngân hàng dữ liệu). <code>temperature</code> cố định ~0.7 ở bản cơ bản (chỉ chỉnh được ở Flowise).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Use cases:</strong> Tóm tắt văn bản theo biểu mẫu chuẩn; Chatbot CSKH đa kênh; Kiosk dịch vụ công (kết hợp Voice); Phân tích PDF/ảnh (client OCR + Smartbot).</li>
+              <li><strong>Mẹo:</strong> Không sửa lõi Smartbot mà <strong>bọc xung quanh</strong> (LangChain, LangGraph, n8n, Docker); tận dụng VNPT AI để tránh "phát minh lại bánh xe" và đảm bảo an toàn ngữ cảnh Việt Nam.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 2: eKYC VNPT -->
+      <details>
+        <summary>2. eKYC VNPT (23/12 · Diễn giả: Nguyễn Hữu Long)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Chức năng &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>Quy mô thực tế:</strong> Đã phục vụ &gt;40 triệu người dân, &gt;1 tỷ request, phát hiện &gt;11 triệu giấy tờ giả &amp; 22 triệu khuôn mặt giả; rút ngắn 80% thời gian onboarding (8–20 phút → 1–2 phút).</li>
+              <li><strong>Add File (Upload):</strong> Nhận file ảnh form-data → trả về mã <code>hash</code> (sống 5–7 ngày).</li>
+              <li><strong>OCR (~99%):</strong> CCCD 9/12 số, gắn chip, thẻ Căn cước mới (sau 07/2024), GPLX, CMND quân đội, hộ chiếu VN &amp; nước ngoài (MRZ). Trả kèm cảnh báo (mờ/mất góc/hết hạn) + điểm <code>probability</code> từng trường &amp; từng chữ số.</li>
+              <li><strong>Liveness Card / Face (2D &amp; 3D chuẩn ISO) &amp; Mask Face:</strong> Chống giấy tờ giả, màn hình, ảnh in, mặt nạ 3D, phát hiện đeo khẩu trang.</li>
+              <li><strong>Compare Face vs Compare General (&lt;1s):</strong> <code>Compare Face</code> = chân dung + mặt trước giấy tờ; <code>Compare General</code> = 2 ảnh mặt rời (VD: chân dung + ảnh chip). Ngưỡng: Easy (85), Medium (90), Strict (95).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>API &amp; Tài khoản:</strong> Cấp tài khoản Web Portal VNPT eKYC + 6 API nghiệp vụ + Add File + lấy token cho <strong>Top 20 Track 1</strong> (Track 2 không cấp). Tích hợp web nên dùng <strong>Liveness 2D</strong> (3D thường dùng SDK).</li>
+              <li><strong>Tài liệu &amp; Hỗ trợ:</strong> Sẽ gửi tài liệu API chi tiết (token 3 mức, response, ngưỡng). Sample code, sandbox &amp; quota: video không đề cập. Hỗ trợ qua Telegram chung &amp; fanpage VNPT AI.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Bẫy cần tránh</h4>
+            <ul>
+              <li><strong>Bắt buộc qua mã hash:</strong> API nghiệp vụ không nhận ảnh trực tiếp; hash hết hạn sau 5–7 ngày. Có thể tái dùng hash mặt trước từ OCR sang Compare Face.</li>
+              <li><strong>Bảo mật Token 3 mức:</strong> Khuyến nghị mức 2 &amp; 3 (lấy access token linh hoạt chỉ cần header <code>Authorization</code>) thay vì mức 1 trên web (token 8h/48h, key cố định).</li>
+              <li><strong>Bẫy dễ sai:</strong> Nhầm <code>Compare Face</code> với <code>Compare General</code>; Hộ chiếu nước ngoài chỉ đọc vùng MRZ; truyền sai <code>crop_param</code> (nếu ảnh đã cắt sát 16:9 phải truyền <code>0,0</code> để tránh cắt lẹm).</li>
+              <li><strong>Mã lỗi &amp; Ảnh đầu vào:</strong> Ảnh cỡ Full HD, không photocopy/quá mờ. Lỗi: <code>400</code> (thiếu trường), <code>401</code> (sai/hết hạn token JWT), <code>408</code> (timeout/ảnh nặng), <code>500</code> (lỗi server).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Use cases:</strong> BFSI onboarding &amp; sinh trắc học giao dịch &gt;10 triệu; xác thực cấp chữ ký số (SmartCA); chuẩn hóa thuê bao SIM chống OTP giả; mở rộng sang Y tế, Giáo dục, Hành chính công.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 3: VNPT AI Camera -->
+      <details>
+        <summary>3. VNPT AI Camera / Smart Vision (24/12 · Diễn giả: Trương Duy &amp; Dương Việt Hùng)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Chức năng &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>Mục tiêu:</strong> Chuyển dữ liệu camera tại điểm giao dịch, bán lẻ, dịch vụ thành hành động (trả lời: <em>Ai ở đâu? Cần gì? Làm gì?</em>).</li>
+              <li><strong>4 module đã xử lý sẵn:</strong> Phát hiện người (<code>bbox</code>), Theo vết &amp; định danh (<code>ID</code>), Nhận diện thuộc tính (vai trò, giới tính, trang phục/màu sắc, phụ kiện), Phân tích mật độ (<code>Heatmap</code> điểm dừng lâu).</li>
+              <li><strong>Input / Output:</strong> VNPT AI xử lý trước 2 video (~5 phút/video tại siêu thị &amp; cửa hàng tiện lợi) → xuất <strong>1 file Metadata duy nhất</strong> cho đội thi.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>Dữ liệu &amp; Tài liệu:</strong> 2 video mẫu + file Metadata trích xuất sẵn + tài liệu mô tả cấu trúc Metadata (chỉ gửi cho Top 20 Track 1 ở Vòng 2).</li>
+              <li><strong>Không hỗ trợ:</strong> <strong>Không cấp API Smart Vision trực tiếp năm nay</strong>, không chia sẻ mô hình lõi/video nội bộ. SDK, sandbox, sample code, quota, giải riêng: video không đề cập.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Bẫy cần tránh</h4>
+            <ul>
+              <li><strong>Cố định dữ liệu:</strong> Không cho dùng video tự quay để kiểm thử.</li>
+              <li><strong>Cấm nhận diện mặt / ghép eKYC:</strong> Toàn bộ khuôn mặt đã bị làm mờ vì pháp lý/bản quyền (dù MC đầu buổi có nhắc chung về phát hiện phương tiện/khuôn mặt, diễn giả xác nhận chỉ có metadata người).</li>
+              <li><strong>Sai số thực tế:</strong> Metadata đã rà soát thủ công nhưng không cam kết đúng 100% — logic xử lý phải chịu lỗi. Không tốn công tự train model nhận diện màu áo/thuộc tính vì đã có sẵn.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Use cases (Đề 05):</strong> Quản lý hàng đợi &amp; cảnh báo ùn ứ; điều phối nhân sự theo lưu lượng &amp; vai trò; phân tích hành vi mua sắm &amp; tối ưu bố trí quầy kệ; kích hoạt Robot phục vụ từ sự kiện Camera AI.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 4: UX Sản Phẩm AI -->
+      <details>
+        <summary>4. UX Sản Phẩm AI (24/12 · Diễn giả: Nguyễn Huy Hoàng — BGK)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Nội dung cốt lõi)</h4>
+            <ul>
+              <li><strong>2 tư duy bắt buộc:</strong> (1) <em>Đi từ đích ngược về</em> (“bán bát phở nóng ăn ngay, đừng bán thịt sống”); (2) <em>First Principles</em> (tận dụng nguồn lực sẵn có, đừng chờ mô hình hoàn hảo).</li>
+              <li><strong>Case study VNPT Go Connect vs Telegram:</strong> Không đối đầu trực diện Big Tech, thắng nhờ trải nghiệm “không chạm” (zero-touch): trợ lý tổng hợp đầu ngày 8h sáng, trợ lý email tóm tắt + soạn nháp, lọc công văn 12 trang trích đầu việc/deadline, trợ lý họp tự ghi biên bản &amp; phân việc.</li>
+              <li><strong>Bộ chỉ số đo UX AI Agent:</strong> Độ hiểu đúng ý định, tính tự nhiên, tỷ lệ hoàn thành vs lỗi/bỏ ngang, số lần hỏi lặp lại, thời gian phản hồi, tỷ lệ quay lại.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>Định hướng &amp; Tham khảo:</strong> Gợi ý đọc bộ tiêu chuẩn thiết kế AI Agent của Microsoft &amp; Google (10–20 điểm) và thử trợ lý voice trên portal VNPT AI. (API/sandbox/sample code/quota: không đi sâu trong buổi này).</li>
+              <li><strong>Thông tin giải thưởng:</strong> Cuối buổi BTC nhắc thêm <strong>Đề 06 có quà/giải riêng</strong> từ đơn vị ra đề (cộng thêm ngoài giải chung) và 1 đội được dự thi nhiều đề.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn &amp; Bẫy UX cần tránh</h4>
+            <ul>
+              <li><strong>Bẫy hay gặp:</strong> “Bán thịt sống” (bắt khách tự ghép nhiều bước); đối đầu trực diện Big Tech; nghĩ “code xong là xong” trong khi đầu ra chưa dùng được (VD: AI tạo slide lệch storytelling); <strong>khung chat trống</strong> &amp; lỗi đỏ kỹ thuật kiểu <code>502</code>; tham nhồi quá nhiều tính năng.</li>
+              <li><strong>Nguyên tắc bắt buộc:</strong> (1) Minh bạch trạng thái xử lý; (2) <strong>Phân định Voice vs Nút bấm</strong> — tác vụ bảo mật/nhạy cảm hoặc gửi đi bắt buộc người dùng bấm xác nhận (tránh lỗi Voice thêm nhầm Tổng Giám đốc tên Cường thay vì bạn Cường design!); (3) Ngôn ngữ tự nhiên, dịu nhẹ.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Proposal Vòng 1:</strong> Trả lời rõ 4 câu hỏi (Ai? Nỗi đau? Khó ra sao? Kết quả “bát phở nóng”?) trước khi kể tên công nghệ. Chọn ngách khách hàng Big Tech bỏ ngỏ.</li>
+              <li><strong>MVP Vòng 2:</strong> Làm thật xuất sắc <strong>1 tính năng lõi</strong>. Đội đạt giải cao 2025 thắng nhờ tập trung duy nhất AI Agent tổng đài giọng nói mượt + demo <strong>2 màn hình song song</strong> (khách nghe &amp; tổng đài viên theo dõi realtime).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 5: Đào Tạo Robot GenAI -->
+      <details>
+        <summary>5. Đào Tạo Robot GenAI (24/12 · Diễn giả: Hà Văn Dương)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Chức năng &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>Mục tiêu (Đề 05 – Physical AI):</strong> Nhân sự số tuyến đầu tại ngân hàng/hành chính công. Kiến trúc 4 phần: AI Agent, App trên robot (Android), Nền tảng quản trị thiết bị, Phần cứng (dòng <strong>Orion Star</strong>, LiDAR, 4 trục bánh lăn). Lõi: Smart Voice + SmartBot.</li>
+              <li><strong>6 năng lực SDK:</strong> Di chuyển (tránh vật cản), Bản đồ &amp; tuần tra đa điểm, Bám người (tracking), Thị giác (camera), Giọng nói 3 miền (xoay theo hướng âm thanh), Thiết bị (pin, tự sạc, đèn khẩn cấp).</li>
+              <li><strong>Nghiệp vụ:</strong> Chủ động chào đón, tư vấn giọng nói, lấy số/hỗ trợ qua QR, dẫn đường tới quầy, <strong>bàn giao ngữ cảnh</strong> đã trao đổi cho lễ tân.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>SDK &amp; Hệ điều hành:</strong> SDK dòng Orion Star, phiên bản <strong>Agent OS 0.4.7</strong> + tài liệu &amp; sample tích hợp.</li>
+              <li><strong>Giả lập &amp; Robot thật:</strong> Vòng 2 cung cấp SDK giả lập + <strong>1 bản đồ chuẩn dùng chung</strong> (sạc, tiếp đón, 2–4 điểm đích) đồng bộ với <strong>1 robot thật</strong> (giống mẫu tại MSB, các đội dùng chung theo khung giờ). Quota &amp; giải riêng: video không đề cập.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Bẫy cần tránh</h4>
+            <ul>
+              <li><strong>Giới hạn giả lập:</strong> <strong>Chỉ mô phỏng di chuyển</strong> — không có giọng nói &amp; camera (phải tự ghép TTS/STT/Camera AI).</li>
+              <li><strong>Ngôn ngữ &amp; Kiến trúc:</strong> App chạy trên robot <strong>bắt buộc Java/Kotlin (Android)</strong>. Nếu dùng Python/Web, phải xây nền tảng điều phối ngoài bắn event xuống app Android.</li>
+              <li><strong>6 bước tích hợp bắt buộc:</strong> Bật Developer Mode (Serial + Debug USB/Wi-Fi) → Thêm SDK → Khai báo quyền → Kết nối API → <strong>Nhận quyền điều khiển</strong> → Cài đặt &amp; chạy. Kiểm tra đúng OS (ROS vs Agent OS 0.4.7).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Case studies &amp; Mở rộng:</strong> Ngân hàng (MB, MSB), 6 trung tâm Hành chính công; gợi ý mở rộng sang Bệnh viện, Nhà máy, Nhà hàng/Khách sạn.</li>
+              <li><strong>Mẹo kiến trúc:</strong> Kết hợp hệ sinh thái (Camera AI / Smart Vision bắn event qua Web/Python → lệnh robot ra đón + STT/TTS tư vấn); test luồng di chuyển trên giả lập trước khi lên robot thật.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 6: Training GAPV -->
+      <details>
+        <summary>6. Training GAPV — AI-Powered Bidding (24/12 · Diễn giả: Bùi Quốc Anh — Đề 06)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (6 khâu đấu thầu &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>Mục tiêu:</strong> Giúp doanh nghiệp theo đuổi nhiều cơ hội thầu hơn &amp; tăng tỷ lệ thắng thầu mà không tăng tương ứng nguồn lực. Tự chọn 1 vai người dùng (Presales, quản lý, bên mời thầu) &amp; làm sâu 1 khâu (hoặc 1 chuỗi).</li>
+              <li><strong>6 khâu gợi ý:</strong> (1) Radar cơ hội thầu, (2) Trợ lý đọc hiểu HSMT (ma trận đáp ứng + trích dẫn trang gốc + điều khoản bẫy), (3) Kiểm tra nhất quán Giải pháp &amp; Giá, (4) Thư viện tri thức tái sử dụng, (5) Tổ chấm thầu ảo (cảnh báo + đề xuất khắc phục), (6) Phân tích thắng–thua từ dữ liệu công khai.</li>
+              <li><strong>Bổ trợ:</strong> Dashboard đo tỷ lệ bắt yêu cầu/độ chính xác trích dẫn/thời gian tiết kiệm; phân quyền/che dữ liệu mật.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>Dữ liệu thực tế:</strong> GAPV cấp <strong>3 bộ HSMT giả lập</strong> (ngắn, trung bình, 1 bộ cài điều khoản bẫy) + nguồn thông báo mời thầu công khai.</li>
+              <li><strong>Kênh hỗ trợ &amp; Giải thưởng:</strong> Kênh trao đổi riêng với GAPV/diễn giả qua BTC. (Cuối buổi UX xác nhận Đề 06 có <strong>giải thưởng riêng</strong> từ nhà tài trợ). Gợi ý dùng <code>SmartReader</code> (trả vị trí chữ + độ tin cậy). Sandbox/sample code/quota: video không đề cập.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Ràng buộc bắt buộc</h4>
+            <ul>
+              <li><strong>Bảo mật tuyệt đối:</strong> Cấm đưa HSMT mật lên chatbot công khai/miễn phí. Dữ liệu thi bắt buộc là công khai hoặc giả lập.</li>
+              <li><strong>4 ràng buộc của GAPV:</strong> (1) Mọi kết luận AI <strong>phải có nguồn/trích dẫn kiểm chứng</strong>; (2) Gắn cờ điểm không chắc chắn (<strong>Human-in-the-loop</strong>); (3) AI không tự quyết nộp thầu; (4) README phải nêu rõ cách xử lý khi AI không chắc.</li>
+              <li><strong>Bài nộp &amp; Bẫy hay gặp:</strong> Phải có sản phẩm chạy trực tuyến, zip code + README, slide nêu số đo hiệu quả, video demo end-to-end. Tránh làm dàn trải 6 khâu nông cạn hoặc chỉ liệt kê tính năng rời rạc.</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Trọng tâm ưu tiên:</strong> Rà soát &amp; đối chiếu HSMT (giảm sai sót người, bắt bẫy, đề xuất khắc phục khi chưa đáp ứng). Điểm cộng nếu có ý tưởng ngoài 6 ví dụ hoặc mạnh bảo mật dữ liệu.</li>
+              <li><strong>Mẹo ăn điểm cao:</strong> Hỏi trực tiếp <strong>3 người làm Presales/chào thầu</strong> để xác thực nỗi đau; được phép code prototype sớm trước 29/12 để chèn kết quả thử nghiệm vào Proposal; tự gắn nhãn Ground Truth để đo số liệu trên dashboard; chuẩn bị 4 câu hỏi Chung kết (Hiểu người dùng? Đo AI thật? Xử lý khi AI sai? Bảo mật tài liệu mật?).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- Session 7: API Voice -->
+      <details>
+        <summary>7. API Voice / Smart Voice (23/12 · Diễn giả: Nguyễn Phương Anh)</summary>
+        <div class="details-body">
+          <div class="sub-block">
+            <h4>Làm gì (Chức năng &amp; Input/Output)</h4>
+            <ul>
+              <li><strong>TTS (Text-to-Speech):</strong> Giọng nam/nữ 3 miền Bắc–Trung–Nam (MOS ~3,8/4), tùy chỉnh ngữ điệu, chuẩn hóa số/ngày/tiền, có bản cơ bản &amp; nâng cao.</li>
+              <li><strong>STT (Speech-to-Text):</strong> Chuyển audio (MP3 ≤ <strong>250MB ~ 2 giờ</strong>) thành văn bản (~95%), tự nhận diện đa vùng miền không cần chọn trước. <em>(Video có nhắc thêm gRPC streaming mobile, diarization &amp; cảm xúc — xem cảnh báo giới hạn bên dưới).</em></li>
+              <li><strong>AI Tóm tắt hội thoại/cuộc họp:</strong> Tạo outline &amp; từ khóa chính (trong cuộc họp định kỳ 5 phút/lần hoặc sau khi kết thúc).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Hỗ trợ thí sinh</h4>
+            <ul>
+              <li><strong>API &amp; Tài khoản:</strong> Bộ 3 token (<code>Token ID</code>, <code>Token Key</code>, <code>Access Token</code>) riêng cho TTS và STT + tài liệu hướng dẫn tích hợp gửi khi vào vòng thi.</li>
+              <li><strong>Quota &amp; Hỗ trợ:</strong> Có <strong>daily quota</strong> (không nêu số cụ thể trong video); hết quota chờ hôm sau hoặc nhờ admin mở thêm qua Telegram. (Sample code, sandbox, giải riêng: video không đề cập).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Giới hạn kỹ thuật &amp; Bẫy cần tránh</h4>
+            <ul>
+              <li><strong>Cảnh báo khác biệt với Telegram BTC (#1039, #1287):</strong> Trong phạm vi API cấp cho cuộc thi, BTC chốt <strong>KHÔNG cấp WebSocket streaming, KHÔNG có diarization, KHÔNG có phân tích cảm xúc/ngữ điệu, KHÔNG có TTS streaming, KHÔNG có VAD/barge-in</strong>. Chỉ dùng batch audio ≤ 250MB và xác nhận lại nếu định dùng gRPC.</li>
+              <li><strong>Ngôn ngữ &amp; Khoảng cách mic:</strong> Chỉ hỗ trợ <strong>Tiếng Việt</strong> (không hỗ trợ đa ngôn ngữ). Thu STT nên rõ ràng, mic cách miệng <strong>&lt; 30cm</strong>.</li>
+              <li><strong>Bẫy hay gặp:</strong> <strong>Dùng nhầm token giữa TTS và STT</strong> sẽ lỗi! Mã lỗi: <code>401</code> (gọi API ngoài quyền), <code>400</code> (sai format), <code>Limit</code> (vượt quota ngày), <code>500</code> (gửi token + request lỗi cho admin). Mẹo: <strong>cache file audio TTS</strong> cho các câu thoại cố định (chào, cảm ơn).</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <h4>Gợi ý ứng dụng cho Track 1</h4>
+            <ul>
+              <li><strong>Use cases:</strong> Tổng đài ảo Voicebot/Callbot (mốc độ trễ tham khảo &lt;1,5s); Trợ lý Kiosk/Robot (<code>Voice → STT → LLM → TTS</code>); Tóm tắt cuộc họp/bài giảng; Báo nói/sách thông minh hỗ trợ người khiếm thị; Nhập liệu giọng nói nông nghiệp/y tế.</li>
+              <li><strong>Mẹo MVP:</strong> Ghép trọn luồng end-to-end <code>STT + Tóm tắt hội thoại + TTS</code> + có cache audio lặp lại và kiểm soát mic &lt; 30cm khi demo.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Zone 7: Decision / Next Action Box -->
+    <section id="decision" class="card action-box">
+      <span class="badge badge-info">👉 CẦN BẠN CHỐT</span>
+      <h2>Bước tiếp theo</h2>
+      <ul class="option-list">
+        <li><span class="option-key">A.</span> <strong>(Khuyến nghị) Chốt đề &amp; ghép đúng bộ API từ báo cáo này</strong> — nhắn mình số đề bạn muốn làm (<code>01</code>–<code>06</code>) để mình dựng ngay Proposal song ngữ Việt–Anh tránh mọi bẫy kỹ thuật trên.</li>
+        <li><span class="option-key">B.</span> <strong>Đào sâu hỏi đáp thêm 1 buổi cụ thể</strong> — ví dụ hỏi thêm Gemini chi tiết về <em>GAPV Đấu thầu</em>, <em>API LLM</em> hay <em>Robot GenAI</em>.</li>
+        <li><span class="option-key">C.</span> <strong>Xem lại báo cáo chiến thuật Track 1 trước đó</strong> — kết hợp song song cùng <a href="http://localhost:8765/report-track1-dreamer.html">report-track1-dreamer.html</a> (rubric 100đ + checklist hạn 23:59 tối nay).</li>
+      </ul>
+    </section>
+
+    <p class="footer-note">Tài liệu HTML độc lập — hoạt động offline, không dùng CDN ngoài. Dữ liệu tương tác từ 7 cuộc hội thoại Gemini Training Week (lúc 16:58 ngày 26/12/2026) và đối chiếu quy định BTC trên Telegram.</p>
+  </main>
+
+  <script>
+    (function () {
+      const THEME_KEY = "adhd-html-theme";
+      const docId = document.body.getAttribute("data-doc-id") || "default-doc";
+      const TASK_KEY = "adhd-html-tasks:" + docId;
+      const toggleBtn = document.getElementById("themeToggle");
+      const root = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          toggleBtn.textContent = "☀️ Giao diện sáng";
+        } else {
+          root.removeAttribute("data-theme");
+          toggleBtn.textContent = "🌙 Giao diện tối";
+        }
+      }
+
+      if (localStorage.getItem(THEME_KEY) === "dark") {
+        applyTheme("dark");
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        localStorage.setItem(THEME_KEY, nextTheme);
+      });
+
+      /* Persist interactive checklist state per document ID */
+      let savedTasks = {};
+      try {
+        savedTasks = JSON.parse(localStorage.getItem(TASK_KEY) || "{}");
+      } catch (err) {
+        savedTasks = {};
+      }
+
+      const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"][data-task-id]');
+      checkboxes.forEach(function (box) {
+        const id = box.getAttribute("data-task-id");
+        const row = box.closest("li");
+        if (savedTasks[id]) {
+          box.checked = true;
+          if (row) row.classList.add("is-done");
+        }
+        box.addEventListener("change", function () {
+          savedTasks[id] = box.checked;
+          if (row) row.classList.toggle("is-done", box.checked);
+          localStorage.setItem(TASK_KEY, JSON.stringify(savedTasks));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
